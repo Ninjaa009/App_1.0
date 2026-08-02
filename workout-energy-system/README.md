@@ -1,17 +1,30 @@
 # Workout Energy System
 
-วิธีเอาขึ้น GitHub แบบไม่ต้องใช้ Terminal:
+เว็บแอปคำนวณ Mechanical Work · Exercise Calories · Nutrition Planner
+(Vite + React, ทำงานฝั่ง browser ทั้งหมด ไม่มี backend)
 
-1. ไปที่ https://github.com/new
-2. ตั้งชื่อ repo เช่น `workout-energy-system` แล้วกด **Create repository**
-3. ในหน้า repo ที่ว่างเปล่า กด **uploading an existing file**
-4. **ลากไฟล์ทั้งหมดในโฟลเดอร์นี้** (รวมโฟลเดอร์ `src`) ไปวางในหน้านั้น
-5. เลื่อนลงล่าง กด **Commit changes**
-6. คัดลอกชื่อ repo ในรูปแบบ `username/workout-energy-system` มาให้ Claude เพื่อสั่ง deploy บน Railway ต่อ
-
-## รันดูในเครื่องตัวเอง (ถ้ามี Node.js)
+## รันในเครื่องตัวเอง
 
 ```bash
 npm install
 npm run dev
 ```
+
+## Build สำหรับ production
+
+```bash
+npm run build   # ได้ไฟล์ static ในโฟลเดอร์ dist/
+npm start       # เสิร์ฟ dist/ ที่พอร์ต $PORT (ค่าเริ่มต้น 3000)
+```
+
+## Deploy บน Railway
+
+โปรเจกต์นี้ deploy จาก repo `Ninjaa009/App_1.0` โดยตั้งค่าใน Railway ดังนี้
+
+| ค่า | ที่ต้องตั้ง |
+| --- | --- |
+| Root Directory | `/workout-energy-system` |
+| Build Command | `npm install && npm run build` |
+| Start Command | `npx serve -s dist -l $PORT` |
+
+ค่าเหล่านี้ถูกกำหนดไว้แล้วใน `railway.json` ในโฟลเดอร์นี้
